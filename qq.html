@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>二维码实验 - 可输入信息</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+        .box {
+            background: rgba(255,255,255,0.2);
+            padding: 40px;
+            border-radius: 20px;
+            width: 450px;
+            backdrop-filter: blur(10px);
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .input-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #1a73e8;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background: #0d5bbc;
+        }
+        #showInfo {
+            margin-top: 25px;
+            padding: 15px;
+            background: rgba(0,0,0,0.15);
+            border-radius: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>物联网二维码实验</h2>
+
+        <div class="input-group">
+            <label>学号：</label>
+            <input type="text" id="stuId" placeholder="请输入学号">
+        </div>
+
+        <div class="input-group">
+            <label>姓名：</label>
+            <input type="text" id="name" placeholder="请输入姓名">
+        </div>
+
+        <div class="input-group">
+            <label>班级：</label>
+            <input type="text" id="cls" placeholder="请输入班级">
+        </div>
+
+        <button onclick="showInfo()">提交并显示信息</button>
+
+        <div id="showInfo">
+            <p id="infoText"></p>
+        </div>
+    </div>
+
+    <script>
+        function showInfo() {
+            let id = document.getElementById("stuId").value;
+            let name = document.getElementById("name").value;
+            let cls = document.getElementById("cls").value;
+
+            document.getElementById("infoText").innerHTML = 
+            "✅ 提交成功<br>"+
+            "学号：" + id + "<br>"+
+            "姓名：" + name + "<br>"+
+            "班级：" + cls;
+
+            document.getElementById("showInfo").style.display = "block";
+        }
+    </script>
+</body>
+</html>
